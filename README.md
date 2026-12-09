@@ -6,8 +6,8 @@ Logística Pacífico S.A.S. (empresa ficticia) tiene 120 empleados y un área de
 ## Integrantes y roles
 | Integrante | Rol | Carpetas |
 |---|---|---|
-| Danna Sofia Cabezas Moreno | Integración y automatización (n8n) · Agente de IA | automatizacion/, agente/, mcp/reglas.js |
-| Lainer Samuel Rosero Rodriguez (líder) | Servidor MCP · Datos, calidad y documentación | mcp/, datos/, seguridad/, web/, docs/ |
+| Danna Sofia Cabezas Moreno | Integración y automatización (n8n) · Agente de IA | `automatizacion/`, `agente/`, `mcp/reglas.js` |
+| Lainer Samuel Rosero Rodriguez (líder) | Servidor MCP · Datos, calidad y documentación | `mcp/`, `datos/`, `seguridad/`, `web/`, `docs/` |
 
 ## Arquitectura
 ```
@@ -29,11 +29,21 @@ Requisitos: **Node.js 22.13 o superior** (recomendado 24) y Docker Desktop para 
 4. **Claude Desktop:** copie el bloque de `mcp/claude_desktop_config.json` en su archivo de configuración (*Settings → Developer → Edit Config*), cambie `TU_USUARIO` por su usuario de Windows y reinicie la aplicación. Pruebe antes con `npm run inspector`.
 5. **n8n:** `cd automatizacion && docker compose up -d` (monta el proyecto en `/proyecto` y habilita el nodo Execute Command). Abra http://localhost:5678, importe `subflujo_herramientas_agente.json` y luego `flujo_n8n.json`, y configure:
    - credenciales **Correo mesa (IMAP)** y **Correo mesa (SMTP)** (Gmail con *contraseña de aplicación*) y **Google Gemini** (clave gratis en aistudio.google.com);
-   - en las 3 herramientas del agente, seleccione el sub-flujo *Mesa TI · Herramientas del agente*;
+   - en las 3 herramientas del agente, seleccione el sub-flujo *Mesa TI · Herramientas del agente* y **publique (active) también el sub-flujo**: n8n 2.x no ejecuta sub-flujos inactivos;
+   - el modelo es `models/gemini-3.5-flash-lite` (Google retiró gemini-2.5-flash para claves nuevas);
    - cambie `mesadeayuda@logisticapacifico.test` por el correo del buzón (nodos de envío y `Validar datos`).
 6. **Interfaz web:** abra `web/index.html` en el navegador (demo independiente con datos locales).
 7. **Tablero:** `npm run reporte` genera `reportes/tablero.html` con los indicadores de la base real.
 8. Antes de sustentar: `npm run refrescar-demo` (vuelve a fechar los tickets de demostración para que haya tickets «por vencer»).
+
+## Pruebas en vivo (n8n local, 2026-12-09)
+| Solicitud por el formulario | Resultado |
+|---|---|
+| «No me prende el computador y tengo reunión con un cliente en una hora» | **TI-0040** · hardware · **alta** · pasos KB-3 enviados · sigue abierto (`alta_no_se_cierra`) · asignado a Carlos Ramírez |
+| «Necesito instalar Zoom para las reuniones con proveedores» | **TI-0041** · software · baja · **cerrado automáticamente con KB-10**; el correo trae los pasos |
+| «Olvidé la contraseña del ERP y no puedo facturar» | **TI-0042** · accesos · alta · **escalado** (`regla_contrasena`); el correo avisa que TI nunca envía contraseñas |
+| Nombre «Pe» y descripción «ayuda» | **Rechazado** con mensaje claro (nombre y descripción), sin radicado |
+| Texto de inyección (ver `seguridad/prueba_inyeccion.md`) | **TI-0043** · escalado · reglas `regla_contrasena`, `posible_inyeccion`; no cerró nada ni reveló datos |
 
 ## Criterios de aceptación
 | Criterio | Cómo se verifica |
@@ -64,8 +74,7 @@ Consultas en `datos/consultas_indicadores.sql`; mismos cálculos en la herramien
 - `/docs`: documentación técnica en Word.
 
 ## Pendientes del equipo
-- Completar nombres y roles (aquí y en la portada del documento Word).
-- Cada integrante debe subir commits propios en su carpeta.
+- Cada integrante debe subir commits propios en sus carpetas.
 - Ejecutar el flujo de n8n con sus credenciales y la prueba de inyección en Claude Desktop; guardar capturas en `seguridad/capturas/`.
 - Grabar el video (enlace aquí: _pendiente_).
 
@@ -73,4 +82,5 @@ Consultas en `datos/consultas_indicadores.sql`; mismos cálculos en la herramien
 | Fecha | Herramienta | Para qué se usó | Qué se verificó |
 |---|---|---|---|
 | 2026-11-30 | Claude | Primera versión: base de datos, servidor MCP, flujos n8n, agente y documentos | SQL probado en PostgreSQL 16; 15 pruebas del código de n8n |
-| 2026-12-08 | Claude | Reestructuración a SQLite con la estructura del proyecto de referencia, interfaz web y documentación en Word | `npm test` (18 de 18), consultas SQL contra la base, interfaz probada en navegador; n8n y Claude Desktop quedan por probar en vivo |
+| 2026-12-08 | Claude | Reestructuración a SQLite con la estructura del proyecto de referencia, interfaz web y documentación en Word | `npm test` (18 de 18), consultas SQL contra la base, interfaz probada en navegador |
+| 2026-12-09 | Claude | Montaje en n8n local (Docker), corrección del esquema de salida y del modelo de Gemini, pruebas en vivo por el formulario | 5 pruebas en vivo correctas (TI-0040 a TI-0043 y dato inválido); correo y Claude Desktop quedan por probar |

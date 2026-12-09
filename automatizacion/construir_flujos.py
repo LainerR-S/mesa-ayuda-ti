@@ -19,7 +19,7 @@ leer = lambda ruta: (RAIZ / ruta).read_text(encoding="utf-8")
 uid = lambda nombre: str(uuid.uuid5(uuid.NAMESPACE_URL, "mesa-ayuda-ti/v2/" + nombre))
 
 CLI = "node --no-warnings /proyecto/mcp/cli.js"
-MODELO = "models/gemini-2.5-flash"
+MODELO = "models/gemini-3.5-flash-lite"
 CORREO_MESA = "mesadeayuda@logisticapacifico.test"   # cámbialo por el correo del buzón
 CRED_IMAP = {"imap": {"id": "", "name": "Correo mesa (IMAP)"}}
 CRED_SMTP = {"smtp": {"id": "", "name": "Correo mesa (SMTP)"}}

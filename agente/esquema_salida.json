@@ -1,60 +1,14 @@
 {
   "type": "object",
   "properties": {
-    "categoria": {
-      "type": "string",
-      "enum": [
-        "hardware",
-        "software",
-        "red",
-        "accesos",
-        "otro"
-      ]
-    },
-    "prioridad": {
-      "type": "string",
-      "enum": [
-        "alta",
-        "media",
-        "baja"
-      ]
-    },
-    "confianza": {
-      "type": "number",
-      "minimum": 0,
-      "maximum": 1
-    },
-    "requiere_humano": {
-      "type": "boolean"
-    },
-    "motivo_escalamiento": {
-      "type": [
-        "string",
-        "null"
-      ]
-    },
-    "solucion_kb_id": {
-      "type": [
-        "integer",
-        "null"
-      ]
-    },
-    "resumen_para_tecnico": {
-      "type": "string"
-    },
-    "justificacion": {
-      "type": "string"
-    }
+    "categoria": { "type": "string", "enum": ["hardware", "software", "red", "accesos", "otro"] },
+    "prioridad": { "type": "string", "enum": ["alta", "media", "baja"] },
+    "confianza": { "type": "number", "description": "Entre 0 y 1" },
+    "requiere_humano": { "type": "boolean" },
+    "motivo_escalamiento": { "type": "string", "description": "Una frase; cadena vacía si no se escala" },
+    "solucion_kb_id": { "type": "integer", "description": "Id devuelto por buscar_solucion; 0 si no hay solución" },
+    "resumen_para_tecnico": { "type": "string" },
+    "justificacion": { "type": "string" }
   },
-  "required": [
-    "categoria",
-    "prioridad",
-    "confianza",
-    "requiere_humano",
-    "motivo_escalamiento",
-    "solucion_kb_id",
-    "resumen_para_tecnico",
-    "justificacion"
-  ],
-  "additionalProperties": false
+  "required": ["categoria", "prioridad", "confianza", "requiere_humano", "motivo_escalamiento", "solucion_kb_id", "resumen_para_tecnico", "justificacion"]
 }
