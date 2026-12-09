@@ -1,0 +1,58 @@
+id,titulo,categoria,palabras_clave,pasos
+1,La impresora no imprime o la cola de impresión está atascada,hardware,impresora imprime impresion cola atascada papel documento pendiente,"1. Verifique que la impresora esté encendida y sin luces de error.
+2. Revise que tenga papel y que no haya hojas atascadas.
+3. En Windows abra Configuración > Impresoras, seleccione la impresora y elija 'Abrir cola' > 'Cancelar todos los documentos'.
+4. Apague la impresora 30 segundos y vuelva a encenderla.
+5. Envíe una página de prueba."
+2,La impresora de etiquetas (Zebra) no imprime o imprime desalineado,hardware,etiquetas zebra impresora rotulos codigo barras desalineada bodega despacho,"1. Abra la tapa y confirme que el rollo de etiquetas esté bien puesto y con la cinta.
+2. Mantenga presionado el botón FEED 2 segundos para que la impresora calibre.
+3. Si sigue fallando, apáguela, espere 10 segundos y enciéndala.
+4. Desde el programa de despacho, reimprima la última etiqueta."
+3,El computador no enciende,hardware,computador portatil equipo prende enciende arranca apagado pantalla negra bateria cargador,"1. Verifique que el cargador o cable de poder esté conectado al equipo y a un tomacorriente que funcione.
+2. Si es portátil, conéctelo al cargador y espere 5 minutos.
+3. Mantenga presionado el botón de encendido 30 segundos y luego púlselo una vez.
+4. Si hay luces pero no imagen, conecte un monitor externo.
+5. Si nada funciona, no lo abra: un técnico lo revisará."
+4,El monitor no muestra imagen (sin señal),hardware,monitor pantalla senal imagen negra cable hdmi displayport,"1. Revise que el monitor esté encendido (luz del botón).
+2. Desconecte y conecte de nuevo el cable de video (HDMI/DisplayPort) en ambos extremos.
+3. Use el botón 'Input/Source' del monitor para elegir la entrada correcta.
+4. Presione Windows + P y elija 'Duplicar'."
+5,No hay internet en el equipo (cable),red,internet conexion cable red navegar paginas desconectado ethernet,"1. Revise que el cable de red esté conectado al equipo y a la toma de pared (debe haber luz).
+2. Pruebe abrir otra página web para descartar que sea un solo sitio.
+3. Reinicie el equipo.
+4. Si otros compañeros del área tampoco tienen internet, indíquelo en el ticket: puede ser una falla general."
+6,El Wi-Fi no conecta o se desconecta,red,wifi inalambrica conecta desconecta senal red celular portatil,"1. Desactive y active el Wi-Fi del equipo.
+2. Olvide la red 'LP-Corporativa' y conéctese de nuevo con su usuario corporativo.
+3. Acérquese a un punto de acceso y pruebe otra vez.
+4. Reinicie el equipo."
+7,La VPN no conecta desde casa,red,vpn remoto casa teletrabajo conectar forticlient tunel,"1. Verifique que tiene internet en su casa abriendo cualquier página.
+2. Cierre por completo el cliente VPN y ábralo de nuevo.
+3. Confirme que la fecha y hora del equipo sean correctas.
+4. Conéctese al servidor 'vpn.logisticapacifico.test'. Si el error menciona credenciales, el ticket pasará a un técnico."
+8,Outlook no envía o no recibe correos,software,outlook correo envia recibe bandeja sincroniza salida,"1. Revise la parte inferior de Outlook: si dice 'Trabajando sin conexión', vaya a Enviar y recibir > Trabajar sin conexión para desactivarlo.
+2. Revise la Bandeja de salida y elimine mensajes con adjuntos de más de 20 MB.
+3. Cierre Outlook y ábralo de nuevo.
+4. Pruebe entrar al correo web (outlook.office.com)."
+9,Un programa no abre o se cierra solo,software,programa aplicacion abre cierra congela responde contable erp error,"1. Guarde su trabajo y cierre el programa.
+2. Abra el Administrador de tareas (Ctrl + Shift + Esc) y finalice los procesos del programa que sigan abiertos.
+3. Reinicie el equipo.
+4. Si muestra un mensaje de error, tómele una foto y adjúntela respondiendo este correo."
+10,"Instalar un programa autorizado (Zoom, Teams, Adobe Reader, 7-Zip)",software,instalar instalacion zoom teams adobe reader programa software descargar,"1. Abra el 'Portal de empresa' desde el menú Inicio.
+2. Busque el programa (Zoom, Teams, Adobe Reader o 7-Zip).
+3. Haga clic en 'Instalar' y espere el aviso de finalización.
+4. Programas que no estén en el portal requieren aprobación de su jefe: responda este correo indicando cuál necesita y para qué."
+11,No funciona el micrófono o el audio en reuniones (Teams/Zoom),software,microfono audio sonido parlantes audifonos reunion teams zoom camara,"1. Revise que el micrófono o audífonos estén conectados antes de entrar a la reunión.
+2. En Teams/Zoom vaya a Configuración > Dispositivos y elija el micrófono y altavoz correctos.
+3. En Windows: Configuración > Privacidad > Micrófono, permita el acceso a las aplicaciones.
+4. Salga y entre de nuevo a la reunión."
+12,El computador está muy lento,software,lento lentitud demora tarda pegado rendimiento memoria,"1. Reinicie el equipo (no solo suspender).
+2. Cierre pestañas y programas que no esté usando.
+3. Revise que haya al menos 10 GB libres en el disco C.
+4. Deje el equipo encendido y conectado a la red para que terminen las actualizaciones."
+13,Acceso a carpeta compartida,accesos,carpeta compartida permiso acceso unidad red archivo denegado,"1. Abra el Explorador de archivos y escriba la ruta \\servidor\area en la barra de direcciones.
+2. Si aparece 'Acceso denegado', su usuario no tiene permiso: el ticket se asigna a un técnico, que pedirá la aprobación de su jefe.
+3. Si ya tenía acceso y lo perdió, cierre sesión en Windows y vuelva a entrar."
+14,Configurar el correo corporativo en el celular,accesos,correo celular telefono movil configurar outlook app android iphone,"1. Instale la app Microsoft Outlook desde la tienda de su celular.
+2. Ingrese su correo corporativo y siga los pasos de inicio de sesión.
+3. Acepte la política de seguridad del dispositivo.
+4. Nunca comparta su clave por correo ni por chat: TI no se la va a pedir."

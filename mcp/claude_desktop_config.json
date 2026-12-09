@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "mesa-ayuda-ti": {
+      "command": "node",
+      "args": ["C:\\Users\\TU_USUARIO\\Documents\\mesa-ayuda-ti\\mcp\\server.js"],
+      "env": {
+        "MESA_DB": "C:\\Users\\TU_USUARIO\\Documents\\mesa-ayuda-ti\\datos\\mesa_ayuda.db"
+      }
+    }
+  }
+}

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tablero · Mesa de ayuda TI · Logística Pacífico</title>
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --ink:#1f2328; --muted:#5f6670; --line:#e3e3df; --accent:#2f6fde;
+          --good:#1a7f37; --warn:#9a6700; --crit:#cf222e; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#16181c; --card:#1f2228; --ink:#e8eaed; --muted:#a0a6ae; --line:#30343b; --accent:#6ea0f5;
+            --good:#4ac26b; --warn:#d4a72c; --crit:#ff7b72; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); }
+  main { max-width:1060px; margin:0 auto; padding:28px 20px 48px; }
+  h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:16px; margin:0 0 14px; }
+  .sub { color:var(--muted); margin:0 0 22px; font-size:13px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-bottom:18px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; }
+  .kpi .label { color:var(--muted); font-size:13px; }
+  .kpi .value { font-size:34px; font-weight:650; letter-spacing:-.5px; margin:4px 0 2px; font-variant-numeric:tabular-nums; }
+  .kpi .note { color:var(--muted); font-size:12px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1.8fr; align-items:start; gap:14px; margin-bottom:18px; }
+  @media (max-width:760px){ .grid2 { grid-template-columns:1fr; } }
+  .bar-row { display:grid; grid-template-columns:90px 1fr 82px; align-items:center; gap:10px; padding:5px 0; }
+  .bar-row:hover .bar { filter:brightness(1.15); }
+  .bar-label { color:var(--muted); font-size:13px; }
+  .bar-track { height:14px; }
+  .bar { display:block; height:100%; background:var(--accent); border-radius:0 4px 4px 0; }
+  .bar-val { font-variant-numeric:tabular-nums; } .bar-val small { color:var(--muted); }
+  table { width:100%; border-collapse:collapse; font-size:13px; font-variant-numeric:tabular-nums; }
+  th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; }
+  .badge { font-size:12px; padding:2px 8px; border-radius:999px; border:1px solid currentColor; white-space:nowrap; }
+  .badge.good { color:var(--good); } .badge.warn { color:var(--warn); } .badge.crit { color:var(--crit); }
+  .nowrap td { white-space:nowrap; }
+  .def { color:var(--muted); font-size:12px; margin-top:10px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Mesa de ayuda de TI · Indicadores</h1>
+  <p class="sub">Logística Pacífico S.A.S. (empresa ficticia) · Generado 2026-12-08 23:21 (hora de Colombia) · Datos de prueba</p>
+
+  <section class="kpis">
+    <div class="card kpi"><div class="label">Tiempo promedio de primera respuesta</div>
+      <div class="value">2,02 h</div><div class="note">29 tickets con respuesta</div></div>
+    <div class="card kpi"><div class="label">Tickets atendidos a tiempo</div>
+      <div class="value">63,3 %</div><div class="note">19 de 30 evaluados</div></div>
+    <div class="card kpi"><div class="label">Resueltos con base de conocimiento</div>
+      <div class="value">45,8 %</div><div class="note">11 de 24 cerrados</div></div>
+    <div class="card kpi"><div class="label">Total de tickets</div>
+      <div class="value">35</div><div class="note">11 sin cerrar</div></div>
+  </section>
+
+  <section class="grid2">
+    <div class="card"><h2>Tickets por categoría</h2>
+      <div class="bar-row" title="software: 11 tickets (31,4 %), 3 abiertos">
+        <span class="bar-label">software</span>
+        <span class="bar-track"><span class="bar" style="width:100%"></span></span>
+        <span class="bar-val">11 <small>(31,4 %)</small></span>
+      </div>
+      <div class="bar-row" title="hardware: 9 tickets (25,7 %), 3 abiertos">
+        <span class="bar-label">hardware</span>
+        <span class="bar-track"><span class="bar" style="width:81.81818181818181%"></span></span>
+        <span class="bar-val">9 <small>(25,7 %)</small></span>
+      </div>
+      <div class="bar-row" title="accesos: 8 tickets (22,9 %), 3 abiertos">
+        <span class="bar-label">accesos</span>
+        <span class="bar-track"><span class="bar" style="width:72.72727272727273%"></span></span>
+        <span class="bar-val">8 <small>(22,9 %)</small></span>
+      </div>
+      <div class="bar-row" title="red: 6 tickets (17,1 %), 2 abiertos">
+        <span class="bar-label">red</span>
+        <span class="bar-track"><span class="bar" style="width:54.54545454545455%"></span></span>
+        <span class="bar-val">6 <small>(17,1 %)</small></span>
+      </div>
+      <div class="bar-row" title="otro: 1 tickets (2,9 %), 0 abiertos">
+        <span class="bar-label">otro</span>
+        <span class="bar-track"><span class="bar" style="width:9.090909090909092%"></span></span>
+        <span class="bar-val">1 <small>(2,9 %)</small></span>
+      </div></div>
+    <div class="card"><h2>Tickets por vencer y vencidos</h2>
+      <table class="nowrap"><thead><tr><th>Radicado</th><th>Prioridad</th><th>Categoría</th><th>Técnico</th><th>Límite</th><th>Horas</th><th>SLA</th></tr></thead>
+      <tbody><tr><td><b>TI-0004</b></td><td>alta</td><td>red</td>
+        <td>Andrés Castillo</td><td>2026-11-04 18:30</td><td>-820,8</td><td><span class="badge crit">✕ vencido</span></td></tr><tr><td><b>TI-0003</b></td><td>media</td><td>accesos</td>
+        <td>Sofía Herrera</td><td>2026-11-05 10:05</td><td>-805,3</td><td><span class="badge crit">✕ vencido</span></td></tr><tr><td><b>TI-0005</b></td><td>baja</td><td>software</td>
+        <td>Sofía Herrera</td><td>2026-11-08 07:55</td><td>-735,4</td><td><span class="badge crit">✕ vencido</span></td></tr><tr><td><b>TI-0028</b></td><td>media</td><td>hardware</td>
+        <td>Carlos Ramírez</td><td>2026-11-26 14:35</td><td>-296,8</td><td><span class="badge crit">✕ vencido</span></td></tr><tr><td><b>TI-0030</b></td><td>media</td><td>hardware</td>
+        <td>Carlos Ramírez</td><td>2026-11-28 16:10</td><td>-247,2</td><td><span class="badge crit">✕ vencido</span></td></tr><tr><td><b>TI-0029</b></td><td>baja</td><td>software</td>
+        <td>Sofía Herrera</td><td>2026-11-29 08:30</td><td>-230,8</td><td><span class="badge crit">✕ vencido</span></td></tr><tr><td><b>TI-0031</b></td><td>alta</td><td>hardware</td>
+        <td>Carlos Ramírez</td><td>2026-12-09 00:21</td><td>1</td><td><span class="badge warn">! por vencer</span></td></tr><tr><td><b>TI-0032</b></td><td>alta</td><td>red</td>
+        <td>Andrés Castillo</td><td>2026-12-09 00:51</td><td>1,5</td><td><span class="badge warn">! por vencer</span></td></tr><tr><td><b>TI-0033</b></td><td>media</td><td>software</td>
+        <td>Andrés Castillo</td><td>2026-12-09 09:21</td><td>10</td><td><span class="badge warn">! por vencer</span></td></tr></tbody></table></div>
+  </section>
+
+  <section class="card">
+    <h2>Cumplimiento de tiempos por prioridad</h2>
+    <table><thead><tr><th>Prioridad</th><th>SLA</th><th>Total</th><th>Cerrados a tiempo</th><th>Cerrados fuera</th>
+      <th>Abiertos en tiempo</th><th>Por vencer</th><th>Vencidos</th><th>Cumplimiento</th></tr></thead>
+      <tbody><tr><td>alta</td><td>4 h</td><td>9</td><td>3</td>
+      <td>2</td><td>1</td><td>2</td>
+      <td>1</td><td><b>50 %</b></td></tr><tr><td>media</td><td>24 h</td><td>16</td><td>10</td>
+      <td>2</td><td>0</td><td>1</td>
+      <td>3</td><td><b>66,7 %</b></td></tr><tr><td>baja</td><td>72 h</td><td>10</td><td>6</td>
+      <td>1</td><td>1</td><td>0</td>
+      <td>2</td><td><b>66,7 %</b></td></tr></tbody></table>
+    <p class="def">Atendido a tiempo = cerrado antes del límite (alta 4 h, media 24 h, baja 72 h). El porcentaje se calcula sobre
+      cerrados + abiertos ya vencidos. Primera respuesta = primer cambio hecho por el agente o un técnico.
+      % con base de conocimiento = cerrados automáticamente con una solución KB / total cerrados.</p>
+  </section>
+</main>
+</body>
+</html>

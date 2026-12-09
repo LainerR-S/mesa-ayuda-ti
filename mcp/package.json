@@ -1,0 +1,27 @@
+{
+  "name": "mcp-mesa-ayuda-ti",
+  "version": "2.0.0",
+  "description": "Servidor MCP de la Mesa de ayuda de TI de Logística Pacífico S.A.S. (proyecto académico, datos ficticios)",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "init-db": "node db.js --init",
+    "refrescar-demo": "node db.js --refrescar-demo",
+    "start": "node server.js",
+    "test": "node test.js",
+    "reporte": "node reporte.js",
+    "inspector": "npx @modelcontextprotocol/inspector node server.js",
+    "web": "node ../web/construir-web.js",
+    "flujos": "python ../automatizacion/construir_flujos.py"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.17.0",
+    "zod": "^3.25.76"
+  },
+  "optionalDependencies": {
+    "better-sqlite3": "^11.0.0"
+  }
+}

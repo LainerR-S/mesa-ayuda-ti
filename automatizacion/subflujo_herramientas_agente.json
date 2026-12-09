@@ -1,0 +1,105 @@
+{
+  "name": "Mesa TI · Herramientas del agente",
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "herramienta"
+            },
+            {
+              "name": "datos"
+            }
+          ]
+        }
+      },
+      "id": "a7c68e08-d19a-579b-b52f-d3f66686aad1",
+      "name": "Llamada del agente",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Solo se permiten las 3 herramientas del agente (lista blanca)\nconst PERMITIDAS = ['buscar_solucion', 'historial_solicitante', 'incidentes_recientes'];\nconst { herramienta, datos } = $input.first().json;\nif (!PERMITIDAS.includes(herramienta)) throw new Error('Herramienta no permitida: ' + herramienta);\nJSON.parse(datos); // debe ser JSON válido\nreturn [{ json: { herramienta, datos } }];"
+      },
+      "id": "c2feb18e-8489-524e-920c-3900c60eae8a",
+      "name": "Validar herramienta",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "command": "=node --no-warnings /proyecto/mcp/cli.js {{ $json.herramienta }} {{ $json.datos.base64Encode() }}"
+      },
+      "id": "12b107a1-c1e2-55c2-9fc3-b8933fdaad52",
+      "name": "Ejecutar herramienta",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Convierte la salida de mcp/cli.js (JSON en stdout) en datos del flujo\nreturn $input.all().map((item, i) => {\n  let datos;\n  try { datos = JSON.parse(item.json.stdout); }\n  catch { datos = { ok: false, error: 'La CLI no devolvió JSON: ' + (item.json.stderr || item.json.stdout) }; }\n  return { json: datos, pairedItem: i };\n});"
+      },
+      "id": "456bed0c-9a13-50e7-a4d2-f141360667d6",
+      "name": "Devolver resultado",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Llamada del agente": {
+      "main": [
+        [
+          {
+            "node": "Validar herramienta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validar herramienta": {
+      "main": [
+        [
+          {
+            "node": "Ejecutar herramienta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ejecutar herramienta": {
+      "main": [
+        [
+          {
+            "node": "Devolver resultado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

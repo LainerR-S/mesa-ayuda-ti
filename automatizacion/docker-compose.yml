@@ -1,0 +1,27 @@
+# n8n para la Mesa de ayuda de TI (basado en el docker-compose del curso).
+# Uso, desde esta carpeta:   docker compose up -d      ->  abrir http://localhost:5678
+#
+# Diferencias con el n8n del curso:
+#  1. Monta la carpeta del proyecto en /proyecto para que los nodos Execute Command
+#     ejecuten  node /proyecto/mcp/cli.js ...  sobre la MISMA base SQLite que usa Claude Desktop.
+#  2. NODES_EXCLUDE=[] habilita el nodo Execute Command (desde n8n 2.0 viene deshabilitado).
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    container_name: n8n
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - GENERIC_TIMEZONE=America/Bogota
+      - TZ=America/Bogota
+      - N8N_SECURE_COOKIE=false
+      - N8N_RUNNERS_ENABLED=true
+      - N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true
+      - NODES_EXCLUDE=[]
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ..:/proyecto            # carpeta raíz del repositorio (mesa-ayuda-ti)
+
+volumes:
+  n8n_data:
