@@ -1,5 +1,4 @@
-| Danna Sofia Cabezas Moreno | Integración y automatización (n8n) · Agente de IA | `automatizacion/`, `agente/`, `mcp/reglas.js` |
-| Lainer Samuel Rosero Rodriguez (líder) | Servidor MCP · Datos, calidad y documentación | `mcp/`, `datos/`, `seguridad/`, `web/`, `docs/` |# Mesa de ayuda de TI · Logística Pacífico S.A.S.
+# Mesa de ayuda de TI · Logística Pacífico S.A.S.
 
 ## Caso
 Logística Pacífico S.A.S. (empresa ficticia) tiene 120 empleados y un área de TI de 3 técnicos. Las solicitudes llegaban por correo, WhatsApp y de palabra; nadie sabía cuántas había abiertas ni cuánto tardaban, y los problemas repetidos se resolvían desde cero cada vez. El sistema **recibe** solicitudes por formulario web o correo, las **radica** (TI-0001), las **clasifica y prioriza** con un agente de IA, busca una **solución conocida**, **asigna un técnico** por categoría y carga, **controla los tiempos** (alta 4 h, media 24 h, baja 72 h) con alertas, y deja **consultar y gestionar** todo desde Claude Desktop con un servidor MCP propio.
