@@ -1,0 +1,10 @@
+# Base de datos local (se crea con npm run init-db) y claves: NUNCA al repositorio
+datos/*.db
+datos/*.db-*
+.env
+*.env
+claude_desktop_config.local.json
+node_modules/
+npm-debug.log*
+.DS_Store
+Thumbs.db
